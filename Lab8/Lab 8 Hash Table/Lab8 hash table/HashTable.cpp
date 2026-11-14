@@ -32,3 +32,18 @@ bool HashTable::contains(const string& data)
     }
     return false;
 }
+
+double HashTable::getAverage(const string& data)
+{
+    int bucketLoc = computeHash(data);
+
+    for (int i = 0; i < hashTable[bucketLoc].size(); i++)
+    {
+        if (hashTable[bucketLoc][i].getWord() == data)
+        {
+            return hashTable[bucketLoc][i].getAverage();
+        }
+    }
+
+    return 2.0;
+}
