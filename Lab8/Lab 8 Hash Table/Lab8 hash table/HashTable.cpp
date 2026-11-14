@@ -1,4 +1,5 @@
 #include "HashTable.h"
+#include "WordEntry.h"
 
 int HashTable::computeHash(const string& data)
 {
@@ -10,4 +11,24 @@ int HashTable::computeHash(const string& data)
 	}
 
 	return stringHash % size;
+}
+
+bool HashTable::contains(const string& data)
+{
+    if (size == 0)
+    {
+        return false;
+    }
+
+    //find data bucket location
+    int bucketLoc = computeHash(data);
+
+    for (int i = 0; i < hashTable[bucketLoc].size(); i++)
+    {
+        if (hashTable[bucketLoc][i].getWord() == data)
+        {
+            return true;
+        }
+    }
+    return false;
 }
