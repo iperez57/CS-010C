@@ -47,3 +47,18 @@ double HashTable::getAverage(const string& data)
 
     return 2.0;
 }
+
+void HashTable::put(const string& data, int score)
+{
+    int bucketLoc = computeHash(data);
+
+    for (int i = 0; i < hashTable[bucketLoc].size(); i++)
+    {
+        if (hashTable[bucketLoc][i].getWord() == data)
+        {
+            hashTable[bucketLoc][i].addNewAppearance(score);
+            return;
+        }
+    }
+    hashTable[bucketLoc].push_back(WordEntry(data, score));
+}
