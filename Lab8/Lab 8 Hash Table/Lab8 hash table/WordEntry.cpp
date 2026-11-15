@@ -12,3 +12,13 @@ void WordEntry::addNewAppearance(int score)
     totalScore += score;
     numAppearances++;
 }
+
+const string& WordEntry::getWord()
+{
+    return word;
+}
+
+double WordEntry::getAverage()
+{
+    return totalScore * 1.0 / numAppearances;
+}
