@@ -39,7 +39,53 @@ void fillArrays(int arr1[], int arr2[], int arr3[])
 
 void quickSort_midpoint(int numbers[], int i, int k)
 {
+	int midpoint = i + (k - i) / 2;
+	int pivot = numbers[midpoint];
+	bool done = false;
+	int l = i;
+	int h = k;
+	int temp;
 
+	while (!done)
+	{
+		while (numbers[l] < pivot)
+		{
+			++l;
+		}
+		while (pivot < numbers[h])
+		{
+			--h;
+		}
+
+		if (l >= h)
+		{
+			done = true;
+		}
+		else
+		{
+			temp = numbers[l];
+			numbers[l] = numbers[h];
+			numbers[h] = temp;
+
+			++l;
+			--h;
+		}
+	}
+
+	if (i >= k)
+	{
+		return;
+	}
+
+	if (i < h)
+	{
+		quickSort_midpoint(numbers, i, h);
+	}
+
+	if (k > l)
+	{
+		quickSort_midpoint(numbers, l, k);
+	}
 }
 
 void quickSort_medianOfThree(int numbers[], int i, int k)
