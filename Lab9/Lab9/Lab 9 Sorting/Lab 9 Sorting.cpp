@@ -24,11 +24,11 @@ int main()
 	int elapsedTime = (End - Start) / CLOCKS_PER_MS; // converts elapsed time from microseconds to milliseconds.
 }
 
-int genRandInt(int low, int high) 
+int genRandInt(int low, int high)
 {
 	return low + rand() % (high - low + 1);
 }
-void fillArrays(int arr1[], int arr2[], int arr3[]) 
+void fillArrays(int arr1[], int arr2[], int arr3[])
 {
 	for (int i = 0; i < NUMBERS_SIZE; ++i) {
 		arr1[i] = genRandInt(0, NUMBERS_SIZE);
@@ -39,6 +39,11 @@ void fillArrays(int arr1[], int arr2[], int arr3[])
 
 void quickSort_midpoint(int numbers[], int i, int k)
 {
+	if (i >= k)
+	{
+		return;
+	}
+
 	int midpoint = i + (k - i) / 2;
 	int pivot = numbers[midpoint];
 	bool done = false;
@@ -72,11 +77,6 @@ void quickSort_midpoint(int numbers[], int i, int k)
 		}
 	}
 
-	if (i >= k)
-	{
-		return;
-	}
-
 	if (i < h)
 	{
 		quickSort_midpoint(numbers, i, h);
@@ -90,7 +90,70 @@ void quickSort_midpoint(int numbers[], int i, int k)
 
 void quickSort_medianOfThree(int numbers[], int i, int k)
 {
+	if (i >= k)
+	{
+		return;
+	}
 
+	int leftmost = numbers[i];
+	int midpoint = numbers[(i + k) / 2];
+	int rightmost = numbers[k];
+	int pivot;
+	bool done = false;
+	int l = i;
+	int h = k;
+	int temp;
+
+	if ((leftmost >= midpoint && leftmost <= rightmost)
+		|| (leftmost <= midpoint && leftmost >= rightmost))
+	{
+		pivot = leftmost;
+	}
+	else if ((midpoint >= leftmost && midpoint <= rightmost)
+		|| (midpoint <= leftmost && midpoint >= rightmost))
+	{
+		pivot = midpoint;
+	}
+	else
+	{
+		pivot = rightmost;
+	}
+
+	while (!done)
+	{
+		while (numbers[l] < pivot)
+		{
+			++l;
+		}
+		while (pivot < numbers[h])
+		{
+			--h;
+		}
+
+		if (l >= h)
+		{
+			done = true;
+		}
+		else
+		{
+			temp = numbers[l];
+			numbers[l] = numbers[h];
+			numbers[h] = temp;
+
+			++l;
+			--h;
+		}
+	}
+
+	if (i < h)
+	{
+		quickSort_medianOfThree(numbers, i, h);
+	}
+
+	if (k > l)
+	{
+		quickSort_medianOfThree(numbers, l, k);
+	}
 }
 
 void insertionSort(int numbers[], int numbersSize)
